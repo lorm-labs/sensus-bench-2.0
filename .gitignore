@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+# Outputs of scoring a new model with the harness
+run/
+judges.local.json
+/result.json
+/board.csv
+/pairs.csv

@@ -1,0 +1,29 @@
+{
+  "gpt-6-sol": {
+    "provider": "chat",
+    "api_model": "MODEL-NAME-AT-YOUR-PROVIDER",
+    "base_url": "https://YOUR-PROVIDER.example/v1",
+    "key_env": "JUDGE_KEY_1",
+    "max_tokens_field": "max_completion_tokens"
+  },
+  "gpt-6-astra": {
+    "provider": "chat",
+    "api_model": "MODEL-NAME-AT-YOUR-PROVIDER",
+    "base_url": "https://YOUR-PROVIDER.example/v1",
+    "key_env": "JUDGE_KEY_1",
+    "max_tokens_field": "max_completion_tokens"
+  },
+  "claude-opus-5-5": {
+    "provider": "messages",
+    "api_model": "MODEL-NAME-AT-YOUR-PROVIDER",
+    "base_url": "https://YOUR-PROVIDER.example",
+    "key_env": "JUDGE_KEY_2"
+  },
+  "gpt-6.1-sol": {
+    "provider": "chat",
+    "api_model": "MODEL-NAME-AT-YOUR-PROVIDER",
+    "base_url": "https://YOUR-PROVIDER.example/v1",
+    "key_env": "JUDGE_KEY_1",
+    "max_tokens_field": "max_completion_tokens"
+  }
+}

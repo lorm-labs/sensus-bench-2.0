@@ -1,0 +1,272 @@
+{
+ "dataset": "SENSUS SFT v2.0",
+ "method": "supervised fine-tuning with a low-rank adapter",
+ "training_file": "train.jsonl",
+ "training_conversations": 1165,
+ "training_sha256": "4a8461cbe2e7cca108794d28e2561ba4d0dd46437a047c970bcf6bee67ff74de",
+ "validation_file": "val.jsonl",
+ "validation_conversations": 70,
+ "validation_sha256": "4ca31912897173fd2e71bfd9ee9c274c95584c6cbecc925604573f4431545035",
+ "problems": {
+  "training": 473,
+  "validation": 27,
+  "split": "by problem group: no group is in both files"
+ },
+ "scored_rows_training_data": {
+  "note": "The four scored fine-tuned rows were trained on a larger set: 1,476 training and 79 validation conversations from 635 problem groups (604 and 31). The released files are that set without the 311 training and 9 validation conversations whose problem has a word similarity of 0.6 or more to a scored problem, or the same ordered sequence of 3 or more numbers (tools/near_copy_filter.py). The runs below give the settings of the scored runs on the larger set. Qwen3-8B and Qwen3-0.6B were retrained on the released files as a check (eval/results/retrain-8b-check.json, eval/results/retrain-0.6b-check.json).",
+  "training_conversations": 1476,
+  "training_sha256": "440d28baac2e375ea7a040ae61392c87efa5784f70033144a860ce87c30a5ca5",
+  "validation_conversations": 79,
+  "validation_sha256": "a6469b872b97c568d5a1c9a616cf9af2699f480e7ee980b8bbbe9dd6cdd9714d",
+  "problem_groups": {
+   "total": 635,
+   "training": 604,
+   "validation": 31
+  }
+ },
+ "conversation_format": "messages: system (a standing instruction), user (the problem, then \"Work so far:\" with the learner numbered steps, then what the learner says, introduced by \"The learner says:\" or, in 3 training rows, by the learner's name), assistant (the reply)",
+ "rendering": "the base model chat template with thinking off; the trailing newline after the end token is removed; the prompt is masked from the loss (training/lm_trainer_mlx.py)",
+ "runs": {
+  "Qwen3-0.6B": {
+   "base_model": "Qwen3-0.6B",
+   "base_model_repository": "Qwen/Qwen3-0.6B",
+   "base_weights": "4-bit MLX conversion of Qwen3-0.6B",
+   "base_weights_repository": "mlx-community/Qwen3-0.6B-4bit",
+   "base_weights_revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+   "base_weights_sha256": "392e8d466d56100ada00eb82031fb854297fc9e389b7d303eba3af114e87bce2",
+   "base_weights_sha256_of": "the weight file model.safetensors",
+   "adapter": {
+    "type": "LoRA",
+    "rank": 32,
+    "scale": 20.0,
+    "dropout": 0.0,
+    "layers": "all"
+   },
+   "optimizer": "adam",
+   "batch_size": 1,
+   "gradient_accumulation_steps": 8,
+   "learning_rate": 3e-05,
+   "lr_schedule": {
+    "name": "cosine decay to 0",
+    "warmup_optimizer_steps": 73,
+    "decay_optimizer_steps": 1403,
+    "warmup_start": 0.0
+   },
+   "epochs_trained": 8,
+   "iterations_per_epoch": 1476,
+   "iterations": 11808,
+   "optimizer_steps": 1476,
+   "max_seq_length": 2048,
+   "prompt_tokens_masked_from_loss": true,
+   "seed": 1,
+   "validation": "the whole validation split (79 conversations) after every epoch",
+   "untrained_validation_loss": 2.829,
+   "validation_loss_by_epoch": {
+    "1": 1.103,
+    "2": 1.054,
+    "3": 1.174,
+    "4": 1.394,
+    "5": 1.748,
+    "6": 2.008,
+    "7": 2.196,
+    "8": 2.23
+   },
+   "kept_epoch": 2,
+   "kept_rule": "lowest validation loss over epochs 1 to 8; no scored group was read",
+   "kept_adapter_sha256": "fae40258c2c1bebb51cb86bc5f535583c04efb870bdb5a467aeb9d1c0cae6966",
+   "serving": {
+    "decoding": "greedy",
+    "thinking": "off",
+    "mlx": "0.32.4",
+    "mlx_lm": "0.32.2",
+    "rendering": "training/lm_trainer_mlx.py, render"
+   }
+  },
+  "Qwen3-8B": {
+   "base_model": "Qwen3-8B",
+   "base_model_repository": "Qwen/Qwen3-8B",
+   "base_weights": "4-bit MLX conversion of Qwen3-8B",
+   "base_weights_repository": "mlx-community/Qwen3-8B-4bit",
+   "base_weights_revision": "545dc4251c05440727734bcd94334791f6ab0192",
+   "base_weights_sha256": "f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8",
+   "base_weights_sha256_of": "the weight file model.safetensors",
+   "adapter": {
+    "type": "LoRA",
+    "rank": 32,
+    "scale": 20.0,
+    "dropout": 0.0,
+    "layers": "all"
+   },
+   "optimizer": "adam",
+   "batch_size": 1,
+   "gradient_accumulation_steps": 8,
+   "learning_rate": 3e-05,
+   "lr_schedule": {
+    "name": "cosine decay to 0",
+    "warmup_optimizer_steps": 73,
+    "decay_optimizer_steps": 1403,
+    "warmup_start": 0.0
+   },
+   "epochs_trained": 8,
+   "iterations_per_epoch": 1476,
+   "iterations": 11808,
+   "optimizer_steps": 1476,
+   "max_seq_length": 2048,
+   "prompt_tokens_masked_from_loss": true,
+   "seed": 1,
+   "validation": "the whole validation split (79 conversations) after every epoch",
+   "untrained_validation_loss": 2.889,
+   "validation_loss_by_epoch": {
+    "1": 0.84,
+    "2": 0.836,
+    "3": 0.965,
+    "4": 1.244,
+    "5": 1.516,
+    "6": 1.785,
+    "7": 1.914,
+    "8": 1.932
+   },
+   "kept_epoch": 2,
+   "kept_rule": "lowest validation loss over epochs 1 to 8; no scored group was read",
+   "kept_adapter_sha256": "eada61e8b5f25c384af0754c6630acdcb32432b82ae0991c11c886c82f7f60e7",
+   "serving": {
+    "decoding": "greedy",
+    "thinking": "off",
+    "mlx": "0.32.4",
+    "mlx_lm": "0.32.2",
+    "rendering": "training/lm_trainer_mlx.py, render"
+   }
+  },
+  "Qwen3-14B": {
+   "base_model": "Qwen3-14B",
+   "base_model_repository": "Qwen/Qwen3-14B",
+   "base_weights": "4-bit MLX conversion of Qwen3-14B",
+   "base_weights_repository": "Qwen/Qwen3-14B-MLX-4bit",
+   "base_weights_revision_note": "the weight files are byte-identical to those of the repository's current revision (ba63a5141812f9870287df53341123a71ba41433, compared 2026-11-29); the revision that was downloaded was not recorded",
+   "base_weights_sha256": "b758ee1e438d4ede6d327fe6114b1b5d7c85e039d5ae855aade2da77c4413e5f",
+   "base_weights_sha256_of": "a combined digest of the two weight files (their names, sizes and bytes in sorted order, after a version line); the SHA-256 of each file is in base_weights_files",
+   "base_weights_files": {
+    "model-00001-of-00002.safetensors": {
+     "bytes": 5360593224,
+     "sha256": "f2f502ca7604ad6789b124bf9cd7a192fda5a60e6f52b1fe521c3aa4dad598ce"
+    },
+    "model-00002-of-00002.safetensors": {
+     "bytes": 2485808912,
+     "sha256": "d3758e05e08bcfb5fcd1b76d74758366355c80464398702051ce0388045e898e"
+    }
+   },
+   "adapter": {
+    "type": "LoRA",
+    "rank": 32,
+    "scale": 20.0,
+    "dropout": 0.0,
+    "layers": "all 40 layers"
+   },
+   "optimizer": "adam",
+   "batch_size": 1,
+   "gradient_accumulation_steps": 8,
+   "learning_rate": 3e-05,
+   "lr_schedule": {
+    "name": "cosine decay to 0",
+    "warmup_optimizer_steps": 73,
+    "decay_optimizer_steps": 1403,
+    "warmup_start": 0.0
+   },
+   "epochs_trained": 8,
+   "iterations_per_epoch": 1476,
+   "iterations": 11808,
+   "optimizer_steps": 1476,
+   "max_seq_length": 2048,
+   "prompt_tokens_masked_from_loss": true,
+   "seed": 1,
+   "validation": "the whole validation split (79 conversations) after every epoch",
+   "untrained_validation_loss": 3.167,
+   "validation_loss_by_epoch": {
+    "1": 0.811,
+    "2": 0.827,
+    "3": 0.979,
+    "4": 1.207,
+    "5": 1.492,
+    "6": 1.753,
+    "7": 1.906,
+    "8": 1.932
+   },
+   "kept_epoch": 1,
+   "kept_rule": "lowest validation loss over epochs 1 to 8; no scored group was read",
+   "kept_adapter_sha256": "ae54c9a314aaed813bddba59508fd18a3c3238c0d13c86a30e9d9360c0c13368",
+   "serving": {
+    "decoding": "greedy",
+    "thinking": "off",
+    "mlx": "0.32.4",
+    "mlx_lm": "0.32.2",
+    "rendering": "training/lm_trainer_mlx.py, render"
+   }
+  },
+  "Qwen3.8-27B": {
+   "base_model": "Qwen3.8-27B",
+   "base_model_repository": "Qwen/Qwen3.8-27B",
+   "base_weights": "the full-precision model hosted by Fireworks (no local copy)",
+   "adapter": {
+    "type": "LoRA",
+    "rank": 32,
+    "layers": "attention and feed-forward layers",
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "in_proj_qkv",
+     "in_proj_z",
+     "in_proj_a",
+     "in_proj_b",
+     "out_proj"
+    ],
+    "target_modules_source": "the Fireworks record of the adapter (rank 32)",
+    "fireworks_defaults": [
+     "adapter scale (lora alpha)",
+     "dropout",
+     "shuffle seed"
+    ]
+   },
+   "batch_size": 32,
+   "gradient_accumulation_steps": 1,
+   "learning_rate": 0.0003,
+   "lr_schedule": {
+    "name": "constant",
+    "warmup": 0.0
+   },
+   "epochs_trained": 8,
+   "steps_per_epoch": 47,
+   "optimizer_steps": 376,
+   "seed": "one shuffle seed (the Fireworks default)",
+   "tokens": {
+    "training": 312869,
+    "validation": 16999,
+    "unit": "tokens under the Qwen3.8-27B tokenizer"
+   },
+   "untrained_validation_loss": 1.718235,
+   "validation_loss_by_epoch": {
+    "1": 0.714757,
+    "2": 0.718731,
+    "3": 0.845116,
+    "4": 0.92739,
+    "5": 1.054952,
+    "6": 1.114168,
+    "7": 1.163642,
+    "8": 1.21499
+   },
+   "kept_epoch": 1,
+   "kept_rule": "lowest validation loss over epochs 1 to 8, the earliest on a tie; no scored group was read",
+   "serving": {
+    "decoding": "greedy (temperature 0)",
+    "thinking": "off",
+    "deployment": "a hosted deployment of the base model with the epoch 1 adapter"
+   }
+  }
+ },
+ "weights": "Base weights are the public repositories named in each run (base_weights_repository, with the SHA-256 of the weight files). kept_adapter_sha256 is the SHA-256 of the kept adapter file of each local run, recorded as its fingerprint. For the Qwen3.8-27B run on Fireworks, the adapter scale, dropout, and shuffle seed were the Fireworks defaults.",
+ "reproduction_note": "Training implementations change between versions; a new run is scored on its own and reported with its own settings. Seeds fix the order of the conversations, not the numerical result of a different library version."
+}

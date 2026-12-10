@@ -1,0 +1,15 @@
+{
+ "python": "3.12",
+ "mlx": "0.32.4",
+ "mlx-metal": "0.32.4",
+ "mlx-lm": "0.32.2",
+ "transformers": "5.22.1",
+ "tokenizers": "0.23.3",
+ "jinja2": "3.1.6",
+ "numpy": "2.5.4",
+ "safetensors": "0.8.0",
+ "sentencepiece": "0.2.2",
+ "PyYAML": "6.0.3",
+ "hardware": "Apple silicon workstation, unified memory (local runs of the 0.6B, 8B and 14B rows); Fireworks (27B row)",
+ "note": "lm_trainer_mlx.py refuses any mlx-lm version but 0.32.2: it patches mlx-lm internals."
+}
